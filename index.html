@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071124">
-<meta name="description" content="Buckley’s Beauty is a tape-strip skin test, explained by a licensed esthetician or dermatologist. End the guesswork. Beauty that tells the truth.">
+<meta name="description" content="Buckley’s Beauty is an at-home tape-strip skin test. A lab reads gene activity. CellGemma builds a routine. End the guesswork. Launch pricing on the waitlist.">
 <title>Buckley’s Beauty · End the guesswork</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23071124'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23A6D5B8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -195,6 +195,7 @@ h1, h2, h3, p { margin: 0; }
 .pct { font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 600; color: var(--ink); text-align: right; }
 .report a.more { display: inline-block; margin-top: 16px; color: var(--navy); font-weight: 600; font-size: 14px; }
 .section { padding: 72px 0; scroll-margin-top: 76px; }
+#waitlist, #pricing-faq, #offer { scroll-margin-top: 76px; }
 .section-head { max-width: 680px; margin-bottom: 28px; }
 .section-head h2 { font-size: clamp(32px, 6vw, 48px); margin-top: 8px; }
 .section-head p { margin-top: 12px; color: var(--muted); }
@@ -286,16 +287,113 @@ h1, h2, h3, p { margin: 0; }
 }
 .plain h3 { color: var(--ink); font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
 .plain p { margin-top: 8px; color: var(--muted); }
-.price-card {
-  background: var(--navy); color: #d5deea; border-radius: 8px; padding: 24px 22px;
+.tiers { display: grid; gap: 28px; padding-top: 14px; position: relative; z-index: 1; }
+.tier {
+  position: relative;
+  background: #fff; color: var(--body);
+  border: 1px solid #e7eeea; border-radius: 8px; padding: 22px 20px;
+  display: flex; flex-direction: column;
 }
-.price-card .eyebrow { color: var(--mint); }
-.price {
-  font-size: 72px; font-weight: 300; letter-spacing: -.04em; color: #fff; line-height: 1; margin-top: 8px;
+.tier.popular {
+  background: var(--navy); color: #d5deea; border-color: var(--navy); margin-top: 8px;
 }
-.price small { font-size: 18px; letter-spacing: 0; color: var(--mint); margin-left: 4px; }
-.price-card ul { margin: 16px 0 0; padding-left: 18px; }
-.price-card li { margin: 6px 0; }
+.tier.popular .pill { position: absolute; top: -10px; left: 16px; }
+.tier .eyebrow { color: var(--mint-deep); }
+.tier.popular .eyebrow { color: var(--mint); }
+.tier h3.display { font-size: 36px; margin-top: 4px; color: var(--ink); }
+.tier.popular h3.display { color: #fff; }
+.tier-dek { margin-top: 8px; font-size: 15px; }
+.tier.popular .tier-dek { color: #d5deea; }
+.tier-price {
+  margin-top: 14px; font-size: 56px; font-weight: 300; letter-spacing: -.04em;
+  line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.tier.popular .tier-price { color: #fff; }
+.tier-pay { margin-top: 8px; font-size: 15px; color: var(--muted); }
+.tier.popular .tier-pay { color: #c9d4e4; }
+.tier-pay strong { font-weight: 600; color: var(--ink); }
+.tier.popular .tier-pay strong { color: #fff; }
+.tier-monthly { margin-top: 4px; font-size: 13px; color: var(--muted); }
+.tier.popular .tier-monthly { color: #b7c3d4; }
+.tier-launch { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.tier.popular .tier-launch { color: var(--mint); }
+.tier-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+.tier-list li { display: flex; gap: 8px; align-items: flex-start; font-size: 14.5px; }
+.mark {
+  width: 14px; height: 14px; margin-top: 4px; flex: none; border-radius: 3px; background: var(--mint);
+}
+.tier-gap { flex: 1; min-height: 18px; }
+.tier .btn { width: 100%; }
+.tier-value {
+  margin-top: 14px; padding: 12px; border-radius: 6px; background: var(--paper);
+  font-size: 13px; line-height: 1.45; color: var(--ink);
+}
+.tier-value strong { font-weight: 650; color: var(--mint-deep); }
+.checklist-title {
+  margin-top: 36px; font-size: 28px; font-weight: 500; letter-spacing: -.02em; color: var(--ink);
+}
+.tier-table-wrap {
+  margin-top: 14px; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff;
+}
+.tier-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tier-table th, .tier-table td {
+  padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top;
+}
+.tier-table thead th { font-weight: 600; color: var(--ink); font-size: 15px; }
+.tier-table thead th .th-sub {
+  display: block; margin-top: 4px; font-size: 12px; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+}
+.tier-table thead th:nth-child(3) .th-sub { color: var(--mint-deep); }
+.tier-table th:nth-child(3), .tier-table td:nth-child(3) { background: #f4f7f5; }
+.tier-table th[scope="row"], .tier-table thead th:first-child {
+  position: sticky; left: 0; background: #fff; z-index: 2; box-shadow: 1px 0 0 var(--line);
+  font-weight: 600; color: var(--ink);
+}
+.tier-table thead th:first-child { z-index: 3; }
+.tier-table tr:last-child th, .tier-table tr:last-child td { border-bottom: 0; }
+@media (max-width: 959px) {
+  .tier-table { min-width: 0; }
+  .tier-table thead { display: none; }
+  .tier-table-wrap {
+    overflow: visible; background: #fff; border: 1px solid var(--line);
+    border-radius: 8px; padding: 4px 12px 8px;
+  }
+  .tier-table tr {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;
+    padding: 12px 0; border-bottom: 1px solid var(--line);
+  }
+  .tier-table th, .tier-table td { border-bottom: 0; padding: 6px; }
+  .tier-table th[scope="row"] {
+    grid-column: 1 / -1; position: static; box-shadow: none; background: transparent; z-index: auto;
+  }
+  .tier-table td::before {
+    display: block; margin-bottom: 3px; font-size: 11px; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  }
+  .tier-table td:nth-child(2)::before { content: "Essentials"; }
+  .tier-table td:nth-child(3)::before { content: "Pro Review"; }
+  .tier-table td:nth-child(4)::before { content: "Year of Skin"; }
+  .tier-table td:nth-child(3) { background: #f4f7f5; border-radius: 4px; }
+}
+.mark-yes { color: var(--mint-deep); font-weight: 650; }
+.mark-no { color: #9aa6b4; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+.tier-notes { margin-top: 16px; display: grid; gap: 8px; }
+.tier-notes p { font-size: 14px; color: var(--muted); }
+.pricing-faq { margin-top: 28px; }
+.pricing-faq .display { font-size: 28px; }
+.join { margin-top: 28px; }
+.join-copy h3 { font-size: 28px; font-weight: 500; letter-spacing: -.03em; color: var(--ink); margin-top: 8px; }
+.join-copy p { margin-top: 12px; color: var(--muted); }
+.join-copy ul { margin: 16px 0 0; padding-left: 18px; color: var(--body); }
+.join-copy li { margin: 6px 0; }
+.tier-flag {
+  margin-top: 10px; padding: 10px 12px; border-radius: 6px; background: var(--mint);
+  color: var(--navy); font-size: 14px; font-weight: 600;
+}
+.tier-flag[hidden] { display: none; }
+select.is-picked { border-color: var(--mint-deep); }
 .form {
   position: relative;
   background: #fff; border-radius: 8px; padding: 22px 20px; border: 1px solid #e7eeea;
@@ -382,6 +480,8 @@ footer a { color: #fff; }
   .promises { grid-template-columns: repeat(4, 1fr); }
   .promise { padding: 28px 22px 8px 0; }
   .promise:nth-child(odd) { padding-right: 22px; }
+  .tiers { grid-template-columns: 1fr 1.08fr 1fr; align-items: stretch; }
+  .tier.popular { box-shadow: var(--shadow); margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -399,11 +499,11 @@ footer a { color: #fff; }
       <a href="#match">Product match</a>
       <a href="#proof">Proof</a>
       <a href="#privacy">Privacy</a>
-      <a href="#offer">The test</a>
+      <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="bar-actions">
-      <a class="btn btn-navy" href="#offer" data-cta="Join the waitlist"><span class="short">Waitlist</span><span class="full">Join the waitlist</span></a>
+      <a class="btn btn-navy" href="#waitlist" data-cta="Join the waitlist"><span class="short">Waitlist</span><span class="full">Join the waitlist</span></a>
       <button type="button" class="menu-btn" id="menu" aria-expanded="false" aria-controls="nav-panel">Menu</button>
     </div>
   </div>
@@ -416,12 +516,12 @@ footer a { color: #fff; }
         <p class="eyebrow">Founding-member list</p>
         <h1 class="display">End the guesswork.</h1>
         <p class="truth">Beauty that tells the truth.</p>
-        <p class="lead">A tape-strip skin test, read in a lab and explained by a licensed esthetician or dermatologist. Then a routine matched to your markers, not to a guess at the shelf.</p>
+        <p class="lead">An at-home tape-strip skin test. A lab reads your skin’s gene activity, and CellGemma builds a personalized routine — matched to your markers, not to a guess at the shelf.</p>
         <div class="cta-row">
-          <a class="btn btn-mint" href="#offer" data-cta="Join the founding-member waitlist">Join the founding-member waitlist</a>
-          <a class="btn btn-ghost" href="#offer" data-cta="Get your test · $89" data-pricing="first-test">Get your test · $89</a>
+          <a class="btn btn-mint" href="#waitlist" data-cta="Join the founding-member waitlist">Join the founding-member waitlist</a>
+          <a class="btn btn-ghost" href="#pricing" data-cta="See launch pricing">See launch pricing</a>
         </div>
-        <p class="fine">About two minutes. A mail-back kit, or the same strip at a partner location. First test $89, inside a $79–$99 launch band. 60-day money-back guarantee. Membership and the glide monitor come after you see a result.</p>
+        <p class="fine">About two minutes. A mail-back kit, or the same strip at a partner location. Launch pricing starts at $99. 60-day guarantee. Join the waitlist — nothing is sold yet.</p>
       </div>
       <aside class="report" aria-label="Sample skin report preview">
         <div class="report-top">
@@ -469,12 +569,12 @@ footer a { color: #fff; }
         <article class="promise">
           <div class="n">01</div>
           <h3>60 days to change your mind</h3>
-          <p>A 60-day money-back guarantee on the first test. If it is not for you, ask for the test price back.</p>
+          <p>A 60-day money-back guarantee on the plan you join. If it is not for you, ask for the price back.</p>
         </article>
         <article class="promise">
           <div class="n">02</div>
-          <h3>A person explains the report</h3>
-          <p>A licensed esthetician or dermatologist walks through your results with you, one to one. Not a PDF dropped in an inbox.</p>
+          <h3>A person, when you want one</h3>
+          <p>Pro Review and Year of Skin include a licensed esthetician. They write notes, and a video call builds the routine with you. Essentials is the lab read, the profile, and the matches.</p>
         </article>
         <article class="promise">
           <div class="n">03</div>
@@ -495,7 +595,7 @@ footer a { color: #fff; }
       <div class="section-head">
         <p class="eyebrow">How it works</p>
         <h2 id="how-title" class="display">Three steps. About two minutes of yours.</h2>
-        <p>Effort is the part we keep cutting. The strip is short. The mailer is prepaid. A person does the explaining.</p>
+        <p>Effort is the part we keep cutting. The strip is short. The mailer is prepaid. CellGemma builds the routine. A licensed esthetician can walk it with you.</p>
       </div>
       <div class="steps">
         <article class="step">
@@ -506,19 +606,19 @@ footer a { color: #fff; }
         <article class="step">
           <div class="n">Step 02</div>
           <h3>The lab reads it</h3>
-          <p>You get a short report: barrier lipids, hydration, oil, redness, tone, firmness, reactivity, microbiome balance, and how skin is handling daylight. The lab uses CellGemma, an in-silico cell model, as a tool for that read. You see the markers in plain language. You do not get a diagnosis, and you do not have to learn a gene chart.</p>
+          <p>The lab reads gene activity in the surface skin. You get a short report in everyday markers: barrier lipids, hydration, oil, redness, tone, firmness, reactivity, microbiome balance, and how skin is handling daylight. CellGemma, an in-silico cell model, drives the profile and the routine. You do not get a diagnosis, and you do not have to learn a gene chart.</p>
         </article>
         <article class="step">
           <div class="n">Step 03</div>
-          <h3>Someone explains it</h3>
-          <p>A licensed esthetician or dermatologist walks the report with you and you leave with a routine. Membership, and an optional glide monitor for a daily or weekly check between tests, are offered only after that first result.</p>
+          <h3>The routine</h3>
+          <p>CellGemma turns the lab read into an AI-analyzed skin profile, a personalized routine, and product matches. On Pro Review, a licensed esthetician writes notes and spends 30 minutes on a video call. Year of Skin updates that after every test, and includes the Glide tracker for hydration, oil, redness, and pigment between strips.</p>
         </article>
       </div>
       <div class="time" aria-label="What the effort actually is">
         <span>About 2 minutes</span>
         <span>Prepaid mailer</span>
         <span>Or a partner location</span>
-        <span>A person on the results</span>
+        <span>A routine from the markers</span>
       </div>
     </div>
   </section>
@@ -573,9 +673,9 @@ footer a { color: #fff; }
         </article>
         <article class="proof-card">
           <h3 class="display" style="font-size:28px">An expert review, live</h3>
-          <p>A licensed esthetician or dermatologist explains the report with you. They say what the markers are supporting, what to leave alone, and what is simply unknown.</p>
+          <p>A licensed esthetician explains the report with you, on Pro Review and on Year of Skin. They say what the markers are supporting, what to leave alone, and what is simply unknown. Essentials is the lab read, the AI profile, and the routine.</p>
           <p>We will not publish testimonials, star ratings, or success statistics we do not have. When real reviews exist, they will be real people’s words. Until then, this page does not invent them.</p>
-          <p class="wont">The 60-day guarantee sits beside the proof, not instead of it. If the test does not feel worth it, you can ask for the price of the test back.</p>
+          <p class="wont">The 60-day guarantee sits beside the proof, not instead of it. If a plan does not feel worth it, you can ask for the price back.</p>
         </article>
       </div>
     </div>
@@ -598,40 +698,199 @@ footer a { color: #fff; }
         </article>
         <article class="plain">
           <h3>Delete anytime</h3>
-          <p>Ask, and we delete the report and the account data tied to it. This demo does not collect a sample. A waitlist signup goes to the Buckley’s Beauty waitlist and is used only to contact you about launch.</p>
+          <p>Ask, and we delete the report and the account data tied to it. This demo does not collect a sample. A waitlist signup, including plan interest, goes to the Buckley’s Beauty waitlist and is used only to contact you about launch.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section paper" id="offer" aria-labelledby="offer-title">
+  <section class="section paper" id="pricing" aria-labelledby="offer-title">
+    <div id="offer"></div>
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">The first test</p>
-        <h2 id="offer-title" class="display">Start with the test. Decide the rest after.</h2>
-        <p>Launch band $79–$99. The example price is $89. Membership and the glide monitor are offered after you have seen a result, not before.</p>
+        <p class="eyebrow">Launch pricing</p>
+        <h2 id="offer-title" class="display">Good, better, best.</h2>
+        <p>End the guesswork. These are launch prices on the waitlist. Nothing is sold yet, and there is no checkout.</p>
       </div>
-      <div class="offer-grid">
-        <article class="price-card">
-          <p class="eyebrow">Example launch price</p>
-          <div class="price">$89 <small>first test</small></div>
-          <p style="margin-top:10px">60-day money-back guarantee. Inside the $79–$99 band.</p>
-          <ul>
-            <li>Mail-back kit, or the strip at a partner location</li>
-            <li>Lab read and a plain-language report</li>
-            <li>One-to-one review with a licensed esthetician or dermatologist</li>
-            <li>A routine matched to your markers</li>
-            <li>Membership and the glide monitor only if you want them afterward</li>
+      <div class="tiers">
+        <article class="tier" aria-labelledby="tier-essentials">
+          <p class="eyebrow">Good</p>
+          <h3 id="tier-essentials" class="display">Essentials</h3>
+          <p class="tier-dek">One tape-strip test. The lab reads it. CellGemma builds the routine.</p>
+          <p class="tier-price">$99</p>
+          <p class="tier-pay">one test</p>
+          <p class="tier-launch">Waitlist · launch pricing</p>
+          <ul class="tier-list">
+            <li><span class="mark" aria-hidden="true"></span>One tape-strip test kit</li>
+            <li><span class="mark" aria-hidden="true"></span>Lab analysis</li>
+            <li><span class="mark" aria-hidden="true"></span>AI-analyzed skin profile</li>
+            <li><span class="mark" aria-hidden="true"></span>Personalized routine and product matches</li>
+            <li><span class="mark" aria-hidden="true"></span>60-day guarantee</li>
           </ul>
+          <div class="tier-gap" aria-hidden="true"></div>
+          <a class="btn btn-line" href="#waitlist" data-tier="Essentials" data-cta="Join the waitlist · Essentials" aria-label="Join the waitlist — Essentials">Join the waitlist</a>
         </article>
+        <article class="tier popular" aria-labelledby="tier-pro">
+          <span class="pill">Most popular</span>
+          <p class="eyebrow">Better</p>
+          <h3 id="tier-pro" class="display">Pro Review</h3>
+          <p class="tier-dek">Everything in Essentials, then a licensed esthetician with you.</p>
+          <p class="tier-price">$199</p>
+          <p class="tier-pay">one test, with notes and a call</p>
+          <p class="tier-launch">Waitlist · launch pricing</p>
+          <ul class="tier-list">
+            <li><span class="mark" aria-hidden="true"></span>Everything in Essentials</li>
+            <li><span class="mark" aria-hidden="true"></span>A licensed esthetician reviews your results and writes notes</li>
+            <li><span class="mark" aria-hidden="true"></span>A 30-minute video call to walk through them and build your routine</li>
+          </ul>
+          <div class="tier-gap" aria-hidden="true"></div>
+          <a class="btn btn-mint" href="#waitlist" data-tier="Pro Review" data-cta="Join the waitlist · Pro Review" aria-label="Join the waitlist — Pro Review, most popular">Join the waitlist</a>
+        </article>
+        <article class="tier" aria-labelledby="tier-year">
+          <p class="eyebrow">Best</p>
+          <h3 id="tier-year" class="display">Year of Skin</h3>
+          <p class="tier-dek">Six tests across the year, and the Glide tracker between them.</p>
+          <p class="tier-price">$799</p>
+          <p class="tier-pay"><strong>per year</strong>, or 12 payments of $69/month</p>
+          <p class="tier-monthly">Those 12 payments come to $828.</p>
+          <p class="tier-launch">Waitlist · launch pricing</p>
+          <ul class="tier-list">
+            <li><span class="mark" aria-hidden="true"></span>6 tests over a year, one every 2 months</li>
+            <li><span class="mark" aria-hidden="true"></span>Glide tracker included — hydration, oil, redness, and pigment</li>
+            <li><span class="mark" aria-hidden="true"></span>Updated AI profile and routine after every test</li>
+            <li><span class="mark" aria-hidden="true"></span>Written esthetician notes on every retest</li>
+            <li><span class="mark" aria-hidden="true"></span>30-minute calls at the start and at month 6</li>
+            <li><span class="mark" aria-hidden="true"></span>Progress charts across the year</li>
+          </ul>
+          <p class="tier-value"><strong>Roughly $1,290 if bought separately.</strong> Six tests at $99 are $594, the Glide tracker is about $100, and Pro reviews on six tests are about $600. Those pieces come to about $1,294.</p>
+          <div class="tier-gap" aria-hidden="true"></div>
+          <a class="btn btn-navy" href="#waitlist" data-tier="Year of Skin" data-cta="Join the waitlist · Year of Skin" aria-label="Join the waitlist — Year of Skin">Join the waitlist</a>
+        </article>
+      </div>
+      <h3 class="checklist-title">Feature checklist</h3>
+      <div class="tier-table-wrap">
+        <table class="tier-table" aria-label="Feature checklist for Essentials, Pro Review, and Year of Skin">
+          <thead>
+            <tr>
+              <th scope="column">Feature</th>
+              <th scope="column">Essentials<span class="th-sub">Good · $99</span></th>
+              <th scope="column">Pro Review<span class="th-sub">Better · Most popular · $199</span></th>
+              <th scope="column">Year of Skin<span class="th-sub">Best · $799/year</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Tape-strip test kit</th>
+              <td>One kit</td>
+              <td>One kit</td>
+              <td>6 kits, every 2 months</td>
+            </tr>
+            <tr>
+              <th scope="row">Lab analysis</th>
+              <td><span class="mark-yes">Yes</span></td>
+              <td><span class="mark-yes">Yes</span></td>
+              <td><span class="mark-yes">Yes</span>, each test</td>
+            </tr>
+            <tr>
+              <th scope="row">AI-analyzed skin profile</th>
+              <td><span class="mark-yes">Yes</span></td>
+              <td><span class="mark-yes">Yes</span></td>
+              <td>Updated after every test</td>
+            </tr>
+            <tr>
+              <th scope="row">Personalized routine and product matches</th>
+              <td><span class="mark-yes">Yes</span></td>
+              <td><span class="mark-yes">Yes</span></td>
+              <td>Updated after every test</td>
+            </tr>
+            <tr>
+              <th scope="row">60-day guarantee</th>
+              <td><span class="mark-yes">Yes</span></td>
+              <td><span class="mark-yes">Yes</span></td>
+              <td><span class="mark-yes">Yes</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Licensed esthetician notes</th>
+              <td><span class="mark-no" aria-label="Not included">—</span></td>
+              <td><span class="mark-yes">Yes</span></td>
+              <td>Written notes on every retest</td>
+            </tr>
+            <tr>
+              <th scope="row">30-minute video call</th>
+              <td><span class="mark-no" aria-label="Not included">—</span></td>
+              <td><span class="mark-yes">Yes</span></td>
+              <td>At the start and at month 6</td>
+            </tr>
+            <tr>
+              <th scope="row">Glide tracker</th>
+              <td><span class="mark-no" aria-label="Not included">—</span></td>
+              <td><span class="mark-no" aria-label="Not included">—</span></td>
+              <td>Included. Tracks hydration, oil, redness, and pigment.</td>
+            </tr>
+            <tr>
+              <th scope="row">Progress charts</th>
+              <td><span class="mark-no" aria-label="Not included">—</span></td>
+              <td><span class="mark-no" aria-label="Not included">—</span></td>
+              <td>Across the year</td>
+            </tr>
+            <tr>
+              <th scope="row">Price</th>
+              <td>$99</td>
+              <td>$199</td>
+              <td>$799/year or 12 payments of $69/month</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tier-notes">
+        <p>Year of Skin is roughly $1,290 if bought separately: six tests at $99 are $594, the Glide tracker is about $100, and Pro reviews on six tests are about $600. A Pro review is the $100 between Essentials and Pro Review. Those pieces come to about $1,294.</p>
+        <p>Launch pricing on the waitlist. Nothing is sold yet. The 60-day guarantee is the price of the plan you join. Within 60 days, we also credit what you paid toward the next tier.</p>
+        <p>Privacy-first on every plan: your data is never sold, and you can delete it anytime. Members get a community, and a referral credit when a friend finishes a test.</p>
+      </div>
+      <div class="pricing-faq" id="pricing-faq">
+        <h3 class="display">A short FAQ</h3>
+        <div class="faq">
+          <details>
+            <summary>Why a test every 2 months?</summary>
+            <p>Skin’s surface layers renew about every 4–6 weeks, and most actives take 8–12 weeks to show, in the look of the skin. A tape-strip every two months is long enough for that change, and short enough to update the profile and the routine. This timing is cosmetic. It is not a medical schedule.</p>
+          </details>
+          <details>
+            <summary>Can I upgrade later?</summary>
+            <p>Yes. Within 60 days, we credit what you paid toward the next tier. Essentials can move to Pro Review or Year of Skin. Pro Review can move to Year of Skin. You are on the waitlist now. Nothing is sold yet.</p>
+          </details>
+          <details>
+            <summary>What is the Glide tracker?</summary>
+            <p>A handheld device that comes with Year of Skin. Between tape-strip tests it tracks hydration, oil, redness, and pigment. The lab strip is still the gene-activity read. The Glide is a between-test check, not a diagnosis, and not something you need for Essentials or Pro Review.</p>
+          </details>
+        </div>
+      </div>
+      <div class="offer-grid join">
+        <div class="join-copy">
+          <p class="eyebrow">Waitlist</p>
+          <h3 class="display">Nothing is sold yet.</h3>
+          <p>Choose a plan you are curious about. We will write to you about launch. We don’t sell what you send.</p>
+          <ul>
+            <li>60-day guarantee on the plan you join</li>
+            <li>Data never sold. Delete anytime.</li>
+            <li>Members, and a referral credit</li>
+          </ul>
+        </div>
         <form class="form" id="waitlist" novalidate>
           <h3>Join the founding-member waitlist</h3>
+          <p id="tier-note" class="tier-flag" hidden aria-live="polite"></p>
           <div id="waitlist-fields">
-            <p>Your signup goes to the Buckley’s Beauty waitlist. We use your name, email, and skin goal only to contact you about launch. We don’t sell them.</p>
+            <p>Your signup goes to the Buckley’s Beauty waitlist. We use your name, email, skin goal, and plan interest only to contact you about launch. We don’t sell them. Nothing is sold yet.</p>
             <div class="hp" aria-hidden="true">
               <label for="website">Website</label>
               <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" autocapitalize="off" spellcheck="false" value="">
             </div>
+            <label for="tier">Plan interest</label>
+            <select id="tier" name="tier">
+              <option value="Not sure yet">Not sure yet</option>
+              <option value="Essentials">Essentials</option>
+              <option value="Pro Review">Pro Review</option>
+              <option value="Year of Skin">Year of Skin</option>
+            </select>
             <label for="name">Name <span class="muted">(optional)</span></label>
             <input id="name" name="name" autocomplete="name" placeholder="Your name">
             <label for="email">Email</label>
@@ -681,12 +940,12 @@ footer a { color: #fff; }
       </div>
       <div class="faq">
         <details>
-          <summary>Is $89 a lot for a first test?</summary>
-          <p>The launch band is $79–$99, and $89 is the example price on this page. It includes the kit, the lab read, the one-to-one review, and a matched routine. It does not include a membership. If it is not for you, the 60-day money-back guarantee covers the price of the test. The glide monitor is a later, optional step, offered only after you have seen a result, so you are not buying a device to find out whether the test is interesting.</p>
+          <summary>What are the launch prices?</summary>
+          <p>Essentials is $99 for one test: the kit, the lab read, an AI-analyzed profile, and a matched routine. Pro Review is $199, and adds written notes from a licensed esthetician plus a 30-minute video call. Year of Skin is $799 a year, or 12 payments of $69 a month ($828). It includes six tests, the Glide tracker, and progress across the year. These are waitlist prices. Nothing is sold yet. The 60-day guarantee covers the price of the plan you join.</p>
         </details>
         <details>
           <summary>How do I know it works if there are no reviews here?</summary>
-          <p>There are no customer testimonials on this page because we will not invent them. What you can check is the report itself, a licensed esthetician or dermatologist explaining it, and a later strip that uses the same markers. The retest drawing above is a sample of that layout, not a result. We also do not publish success rates we do not have.</p>
+          <p>There are no customer testimonials on this page because we will not invent them. What you can check is the report itself, a licensed esthetician explaining it on Pro Review and Year of Skin, and a later strip that uses the same markers. The retest drawing above is a sample of that layout, not a result. We also do not publish success rates we do not have.</p>
         </details>
         <details>
           <summary>How much work is it, really?</summary>
@@ -694,7 +953,7 @@ footer a { color: #fff; }
         </details>
         <details>
           <summary>What happens to the sample and the data?</summary>
-          <p>The sample is destroyed after analysis. We do not sell your data. You can ask for the report and the account data tied to it to be deleted. This website is a static demo and does not collect a sample. The waitlist sends your name, email, and skin goal to the Buckley’s Beauty waitlist, used only to contact you about launch. If that send fails, a copy stays on this device so it is not lost.</p>
+          <p>The sample is destroyed after analysis. We do not sell your data. You can ask for the report and the account data tied to it to be deleted. This website is a static demo and does not collect a sample. The waitlist sends your name, email, skin goal, and plan interest to the Buckley’s Beauty waitlist, used only to contact you about launch. If that send fails, a copy stays on this device so it is not lost.</p>
         </details>
         <details>
           <summary>Will this fit my skin tone and my skin type?</summary>
@@ -702,11 +961,11 @@ footer a { color: #fff; }
         </details>
         <details>
           <summary>Is this a medical test?</summary>
-          <p>No. Buckley’s Beauty offers cosmetic skin insights and cosmetic product suggestions. It does not diagnose, treat, cure, or prevent any disease or condition. It is not a medical device. A licensed esthetician or dermatologist explains the report; that conversation is not a diagnosis.</p>
+          <p>No. Buckley’s Beauty offers cosmetic skin insights and cosmetic product suggestions. It does not diagnose, treat, cure, or prevent any disease or condition. It is not a medical device. The lab reads gene activity and CellGemma builds a routine; that is not a diagnosis. A licensed esthetician explains the report on Pro Review and Year of Skin; that conversation is not a diagnosis.</p>
         </details>
         <details>
-          <summary>What is the glide monitor?</summary>
-          <p>An optional device for a daily or weekly check on hydration, oil, redness, and pigment between tape tests. It is offered after the first result. You do not need it to get the test, the review, or the routine.</p>
+          <summary>What is the Glide tracker?</summary>
+          <p>A handheld device included with Year of Skin. Between tape-strip tests it tracks hydration, oil, redness, and pigment. Essentials and Pro Review do not include it. It is a between-test check, not a diagnosis, and not a medical device.</p>
         </details>
         <details>
           <summary>Why don’t the product suggestions show a price?</summary>
@@ -714,7 +973,7 @@ footer a { color: #fff; }
         </details>
         <details>
           <summary>What does the lab actually use?</summary>
-          <p>The strip is read with help from CellGemma, an in-silico cell model. That is a lab tool. The report you read uses everyday markers, and a person explains them. The model is not the headline, and it is not a diagnosis.</p>
+          <p>The strip is read with help from CellGemma, an in-silico cell model. That is a lab tool. The report you read uses everyday markers. On Pro Review and Year of Skin, a licensed esthetician explains them. The model is not the headline, and it is not a diagnosis.</p>
         </details>
       </div>
     </div>
@@ -728,7 +987,7 @@ footer a { color: #fff; }
       <a href="#how">How it works</a>
       <a href="#match">Product match</a>
       <a href="#privacy">Privacy</a>
-      <a href="#offer" data-pricing="first-test" data-pricing-label="The $89 test">The $89 test</a>
+      <a href="#pricing">Launch pricing</a>
       <a href="#faq">FAQ</a>
       <button type="button" class="linkish" id="consent-manage">Analytics choices</button>
     </nav>
@@ -1415,11 +1674,32 @@ footer a { color: #fff; }
     if (profile) viewedProfile = profile.name;
   }
 
+  function applyTier(name) {
+    var tierEl = document.getElementById("tier");
+    var note = document.getElementById("tier-note");
+    if (!tierEl) return;
+    var chosen = name && name !== "Not sure yet";
+    var match = chosen ? Array.prototype.some.call(tierEl.options, function (opt) { return opt.value === name; }) : false;
+    if (!match) {
+      if (name === "Not sure yet") tierEl.value = "Not sure yet";
+      tierEl.classList.remove("is-picked");
+      if (note) { note.hidden = true; note.textContent = ""; }
+      return;
+    }
+    tierEl.value = name;
+    tierEl.classList.add("is-picked");
+    if (note) {
+      note.hidden = false;
+      note.textContent = name + ". Launch pricing. Nothing is sold yet.";
+    }
+  }
+
   function payloadFromForm() {
     return {
       email: document.getElementById("email").value.trim(),
       name: document.getElementById("name").value.trim(),
       goal: document.getElementById("goal").value,
+      tier: document.getElementById("tier").value,
       profile: viewedProfile,
       referrer: document.referrer || "",
       utm_source: queryParam("utm_source"),
@@ -1432,7 +1712,7 @@ footer a { color: #fff; }
 
   function toBody(payload) {
     var params = new URLSearchParams();
-    ["email", "name", "goal", "profile", "referrer", "utm_source", "utm_medium", "utm_campaign", "page_url", "website"].forEach(function (key) {
+    ["email", "name", "goal", "tier", "profile", "referrer", "utm_source", "utm_medium", "utm_campaign", "page_url", "website"].forEach(function (key) {
       params.set(key, payload[key] == null ? "" : String(payload[key]));
     });
     return params;
@@ -1467,10 +1747,16 @@ footer a { color: #fff; }
     fields.hidden = true;
     thanks.hidden = false;
     document.getElementById("waitlist").classList.add("is-done");
+    var note = document.getElementById("tier-note");
+    if (note) note.hidden = true;
     var specific = payload.goal && payload.goal !== "Not sure yet";
+    var plan = payload.tier && payload.tier !== "Not sure yet";
+    var extra = "";
+    if (specific && plan) extra = ", including " + esc(payload.goal.toLowerCase()) + " and " + esc(payload.tier);
+    else if (specific) extra = ", including " + esc(payload.goal.toLowerCase());
+    else if (plan) extra = ", including " + esc(payload.tier);
     thanks.innerHTML = "<strong>You’re on the Buckley’s Beauty waitlist.</strong> We’ll use this only to contact you about launch" +
-      (specific ? ", including " + esc(payload.goal.toLowerCase()) : "") +
-      ". We don’t sell it.";
+      extra + ". We don’t sell it.";
   }
 
   function showError(saved) {
@@ -1614,6 +1900,7 @@ footer a { color: #fff; }
         var match = Array.prototype.some.call(goalEl.options, function (opt) { return opt.value === last.goal; });
         if (match) goalEl.value = last.goal;
       }
+      if (last.tier) applyTier(last.tier);
       showError(true);
     }
     var banner = document.getElementById("consent-banner");
@@ -1646,12 +1933,21 @@ footer a { color: #fff; }
       openConsent();
       document.getElementById("consent-accept").focus();
     });
+    document.getElementById("tier").addEventListener("change", function () {
+      applyTier(this.value);
+    });
     document.addEventListener("click", function (event) {
-      var el = event.target.closest("[data-cta], [data-pricing]");
+      var el = event.target.closest("[data-cta], [data-pricing], [data-tier]");
       if (!el) return;
       var label = el.getAttribute("data-cta") || el.getAttribute("data-pricing-label") || "";
       if (el.hasAttribute("data-cta")) track("cta_click", { label: label });
-      if (el.hasAttribute("data-pricing")) track("pricing_click", { label: label, plan: el.getAttribute("data-pricing") });
+      if (el.hasAttribute("data-tier")) {
+        var tierName = el.getAttribute("data-tier");
+        track("pricing_click", { tier: tierName });
+        applyTier(tierName);
+      } else if (el.hasAttribute("data-pricing")) {
+        track("pricing_click", { label: label, plan: el.getAttribute("data-pricing") });
+      }
     });
     var matchSection = document.getElementById("match");
     if (matchSection && "IntersectionObserver" in window) {
