@@ -10,6 +10,35 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+(function () {
+  var stored = null;
+  try { stored = localStorage.getItem("buckleys-analytics-consent"); } catch (e) {}
+  var consentDefault = {
+    analytics_storage: "denied",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied"
+  };
+  if (!stored) consentDefault.wait_for_update = 500;
+  gtag("consent", "default", consentDefault);
+  if (stored === "granted") {
+    gtag("consent", "update", {
+      analytics_storage: "granted",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied"
+    });
+  }
+})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q716TRCVQE"></script>
+<script>
+gtag("js", new Date());
+gtag("config", "G-Q716TRCVQE");
+</script>
 <style>
 :root {
   --navy: #071124;
@@ -268,6 +297,7 @@ h1, h2, h3, p { margin: 0; }
 .price-card ul { margin: 16px 0 0; padding-left: 18px; }
 .price-card li { margin: 6px 0; }
 .form {
+  position: relative;
   background: #fff; border-radius: 8px; padding: 22px 20px; border: 1px solid #e7eeea;
 }
 .form h3 { color: var(--ink); font-size: 24px; font-weight: 500; letter-spacing: -.02em; }
@@ -278,7 +308,43 @@ input, select {
   border: 1px solid #cfd6de; padding: 0 12px; background: #fff;
 }
 .form .btn { margin-top: 16px; width: 100%; }
-.thanks { margin-top: 12px; background: var(--paper); border-radius: 8px; padding: 14px; }
+.btn:disabled { opacity: .6; cursor: progress; }
+.hp {
+  position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden;
+}
+.field-error { margin-top: 6px; color: var(--clay); font-size: 13px; font-weight: 600; }
+input[aria-invalid="true"] { border-color: var(--clay); }
+.form.is-done { align-self: start; }
+.thanks {
+  margin-top: 12px; background: var(--paper); border: 1px solid #cfe3d6;
+  border-radius: 8px; padding: 14px;
+}
+.thanks strong { display: block; color: var(--mint-deep); font-size: 16px; margin-bottom: 4px; }
+.form-error {
+  margin-top: 12px; background: var(--clay-soft); border-radius: 8px; padding: 14px; color: var(--ink);
+}
+.form .form-error p { margin-top: 0; color: var(--ink); }
+.form-error .btn { width: auto; min-width: 140px; }
+.consent {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+  background: var(--navy); color: #d5deea;
+  box-shadow: 0 -16px 40px rgba(7, 17, 36, .28);
+  padding: 16px 0 calc(16px + env(safe-area-inset-bottom));
+}
+.consent[hidden] { display: none; }
+.consent-inner {
+  width: min(var(--max), calc(100% - 32px)); margin: 0 auto;
+  display: grid; gap: 12px; align-items: center;
+}
+.consent p { font-size: 14px; line-height: 1.45; }
+.consent-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.consent-actions .btn { flex: 1 1 140px; }
+.consent .btn-line { border-color: rgba(255,255,255,.45); color: #fff; }
+.consent .btn-line:hover { background: rgba(255,255,255,.06); }
+footer button.linkish {
+  background: none; border: 0; padding: 0; color: #fff; font: inherit;
+  cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
 .faq details { border-bottom: 1px solid var(--line); padding: 14px 0; }
 .faq summary { cursor: pointer; font-weight: 600; color: var(--ink); font-size: 17px; }
 .faq details p { margin-top: 8px; color: var(--muted); max-width: 70ch; }
@@ -298,6 +364,9 @@ footer a { color: #fff; }
   .switcher { grid-template-columns: repeat(4, 1fr); }
   .proof-grid, .privacy-grid, .community-grid, .offer-grid, .compare { grid-template-columns: 1fr 1fr; }
   .hero { padding: 72px 0 80px; }
+  .consent-inner { grid-template-columns: 1fr auto; }
+  .consent-actions { flex-wrap: nowrap; }
+  .consent-actions .btn { flex: none; }
 }
 @media (min-width: 960px) {
   .menu-btn { display: none; }
@@ -334,7 +403,7 @@ footer a { color: #fff; }
       <a href="#faq">FAQ</a>
     </nav>
     <div class="bar-actions">
-      <a class="btn btn-navy" href="#offer"><span class="short">Waitlist</span><span class="full">Join the waitlist</span></a>
+      <a class="btn btn-navy" href="#offer" data-cta="Join the waitlist"><span class="short">Waitlist</span><span class="full">Join the waitlist</span></a>
       <button type="button" class="menu-btn" id="menu" aria-expanded="false" aria-controls="nav-panel">Menu</button>
     </div>
   </div>
@@ -349,8 +418,8 @@ footer a { color: #fff; }
         <p class="truth">Beauty that tells the truth.</p>
         <p class="lead">A tape-strip skin test, read in a lab and explained by a licensed esthetician or dermatologist. Then a routine matched to your markers, not to a guess at the shelf.</p>
         <div class="cta-row">
-          <a class="btn btn-mint" href="#offer">Join the founding-member waitlist</a>
-          <a class="btn btn-ghost" href="#offer">Get your test · $89</a>
+          <a class="btn btn-mint" href="#offer" data-cta="Join the founding-member waitlist">Join the founding-member waitlist</a>
+          <a class="btn btn-ghost" href="#offer" data-cta="Get your test · $89" data-pricing="first-test">Get your test · $89</a>
         </div>
         <p class="fine">About two minutes. A mail-back kit, or the same strip at a partner location. First test $89, inside a $79–$99 launch band. 60-day money-back guarantee. Membership and the glide monitor come after you see a result.</p>
       </div>
@@ -384,7 +453,7 @@ footer a { color: #fff; }
             <div class="pct">81st</div>
           </div>
         </div>
-        <a class="more" href="#match">See the routine this sample matches</a>
+        <a class="more" href="#match" data-cta="See the routine this sample matches">See the routine this sample matches</a>
       </aside>
     </div>
   </section>
@@ -529,7 +598,7 @@ footer a { color: #fff; }
         </article>
         <article class="plain">
           <h3>Delete anytime</h3>
-          <p>Ask, and we delete the report and the account data tied to it. This demo does not collect a sample at all. The waitlist note below stays on this device only.</p>
+          <p>Ask, and we delete the report and the account data tied to it. This demo does not collect a sample. A waitlist signup goes to the Buckley’s Beauty waitlist and is used only to contact you about launch.</p>
         </article>
       </div>
     </div>
@@ -557,21 +626,29 @@ footer a { color: #fff; }
         </article>
         <form class="form" id="waitlist" novalidate>
           <h3>Join the founding-member waitlist</h3>
-          <p>This demo keeps your note in this browser only. It is not sent anywhere. When the list is real, a note like this is how we know whether to talk about comfort, clarity, tone, or a firmer look.</p>
-          <label for="name">Name <span class="muted">(optional)</span></label>
-          <input id="name" name="name" autocomplete="name" placeholder="Your name">
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
-          <label for="interest">What do you want the test to speak to?</label>
-          <select id="interest" name="interest">
-            <option value="Not sure yet">Not sure yet</option>
-            <option value="Dry and sensitive">Dry and sensitive — comfort</option>
-            <option value="Oily and breakout-prone">Oily and breakout-prone — clarity</option>
-            <option value="Uneven tone">Uneven tone — including deeper skin</option>
-            <option value="Early aging">Early aging — a firmer look</option>
-          </select>
-          <button class="btn btn-navy" type="submit">Join the founding-member waitlist</button>
-          <div id="thanks" class="thanks" hidden></div>
+          <div id="waitlist-fields">
+            <p>Your signup goes to the Buckley’s Beauty waitlist. We use your name, email, and skin goal only to contact you about launch. We don’t sell them.</p>
+            <div class="hp" aria-hidden="true">
+              <label for="website">Website</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" autocapitalize="off" spellcheck="false" value="">
+            </div>
+            <label for="name">Name <span class="muted">(optional)</span></label>
+            <input id="name" name="name" autocomplete="name" placeholder="Your name">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="email-error">
+            <p id="email-error" class="field-error" hidden>Enter a valid email so we can reach you about launch.</p>
+            <label for="goal">What do you want the test to speak to? <span class="muted">(optional)</span></label>
+            <select id="goal" name="goal">
+              <option value="Not sure yet">Not sure yet</option>
+              <option value="Dry and sensitive">Dry and sensitive — comfort</option>
+              <option value="Oily and breakout-prone">Oily and breakout-prone — clarity</option>
+              <option value="Uneven tone">Uneven tone — including deeper skin</option>
+              <option value="Early aging">Early aging — a firmer look</option>
+            </select>
+            <button class="btn btn-navy" type="submit" id="waitlist-submit">Join the founding-member waitlist</button>
+          </div>
+          <div id="thanks" class="thanks" hidden role="status"></div>
+          <div id="form-error" class="form-error" hidden role="alert"></div>
         </form>
       </div>
     </div>
@@ -617,7 +694,7 @@ footer a { color: #fff; }
         </details>
         <details>
           <summary>What happens to the sample and the data?</summary>
-          <p>The sample is destroyed after analysis. We do not sell your data. You can ask for the report and the account data tied to it to be deleted. This website is a static demo: the waitlist form stores your note in this browser and does not transmit it.</p>
+          <p>The sample is destroyed after analysis. We do not sell your data. You can ask for the report and the account data tied to it to be deleted. This website is a static demo and does not collect a sample. The waitlist sends your name, email, and skin goal to the Buckley’s Beauty waitlist, used only to contact you about launch. If that send fails, a copy stays on this device so it is not lost.</p>
         </details>
         <details>
           <summary>Will this fit my skin tone and my skin type?</summary>
@@ -651,12 +728,23 @@ footer a { color: #fff; }
       <a href="#how">How it works</a>
       <a href="#match">Product match</a>
       <a href="#privacy">Privacy</a>
-      <a href="#offer">The $89 test</a>
+      <a href="#offer" data-pricing="first-test" data-pricing-label="The $89 test">The $89 test</a>
       <a href="#faq">FAQ</a>
+      <button type="button" class="linkish" id="consent-manage">Analytics choices</button>
     </nav>
     <p>Buckley’s Beauty offers cosmetic skin insights and cosmetic product suggestions. It does not diagnose, treat, cure, or prevent any disease or condition. It is not a medical device. Sample reports on this page are illustrations, not customer results and not a study. Recommendations are cosmetic suggestions, not medical advice. The brands named are not affiliated with Buckley’s Beauty and have not endorsed it. Sunscreen is labeled by its maker; use it as that label says. Ingredient lists change; read the box you buy.</p>
   </div>
 </footer>
+
+<div id="consent-banner" class="consent" role="region" aria-label="Analytics consent" hidden>
+  <div class="consent-inner">
+    <p id="consent-title">Analytics cookies tell us which parts of this page are useful. We don’t run ads. You can change this anytime. Waitlist signups go to the Buckley’s Beauty waitlist and are used only to contact you about launch.</p>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-mint" id="consent-accept">Accept</button>
+      <button type="button" class="btn btn-line" id="consent-decline">Decline</button>
+    </div>
+  </div>
+</div>
 
 <script>
 "use strict";
@@ -1272,6 +1360,129 @@ footer a { color: #fff; }
   }
 
   var current = "dry-sensitive";
+  var viewedProfile = "";
+  var WAITLIST_URL = "https://script.google.com/macros/s/AKfycbwA3SIuvd0gOiLWG2CSyB_UVxUFPQYKtrq1324l-_z-gi8hk_nFJwCASF29GBW4ddip/exec";
+  var PENDING_KEY = "buckleys-waitlist-pending";
+  var scrollFired = {};
+
+  function track(name, params) {
+    if (typeof gtag !== "function") return;
+    gtag("event", name, params || {});
+  }
+
+  function queryParam(key) {
+    try {
+      return new URLSearchParams(window.location.search).get(key) || "";
+    } catch (err) {
+      return "";
+    }
+  }
+
+  function readPending() {
+    try {
+      var list = JSON.parse(localStorage.getItem(PENDING_KEY) || "[]");
+      return Array.isArray(list) ? list : [];
+    } catch (err) {
+      return [];
+    }
+  }
+
+  function writePending(list) {
+    try {
+      localStorage.setItem(PENDING_KEY, JSON.stringify(list));
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function rememberPending(payload) {
+    var list = readPending().filter(function (item) { return item.email !== payload.email; });
+    list.push(payload);
+    return writePending(list);
+  }
+
+  function forgetPending(email) {
+    writePending(readPending().filter(function (item) { return item.email !== email; }));
+  }
+
+  function validEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  function noteProfile() {
+    var profile = profileById(current);
+    if (profile) viewedProfile = profile.name;
+  }
+
+  function payloadFromForm() {
+    return {
+      email: document.getElementById("email").value.trim(),
+      name: document.getElementById("name").value.trim(),
+      goal: document.getElementById("goal").value,
+      profile: viewedProfile,
+      referrer: document.referrer || "",
+      utm_source: queryParam("utm_source"),
+      utm_medium: queryParam("utm_medium"),
+      utm_campaign: queryParam("utm_campaign"),
+      page_url: window.location.href,
+      website: document.getElementById("website").value
+    };
+  }
+
+  function toBody(payload) {
+    var params = new URLSearchParams();
+    ["email", "name", "goal", "profile", "referrer", "utm_source", "utm_medium", "utm_campaign", "page_url", "website"].forEach(function (key) {
+      params.set(key, payload[key] == null ? "" : String(payload[key]));
+    });
+    return params;
+  }
+
+  function sendWaitlist(payload) {
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
+    return fetch(WAITLIST_URL, {
+      method: "POST",
+      body: toBody(payload),
+      signal: controller ? controller.signal : undefined
+    }).then(function (res) {
+      if (timer) clearTimeout(timer);
+      return res.text().then(function (text) {
+        var data = null;
+        try { data = JSON.parse(text); } catch (err) { data = null; }
+        if (!res.ok || !data || data.ok !== true) throw new Error("Waitlist was not accepted");
+        return data;
+      });
+    }, function (err) {
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  function showSuccess(payload) {
+    var thanks = document.getElementById("thanks");
+    var error = document.getElementById("form-error");
+    var fields = document.getElementById("waitlist-fields");
+    error.hidden = true;
+    fields.hidden = true;
+    thanks.hidden = false;
+    document.getElementById("waitlist").classList.add("is-done");
+    var specific = payload.goal && payload.goal !== "Not sure yet";
+    thanks.innerHTML = "<strong>You’re on the Buckley’s Beauty waitlist.</strong> We’ll use this only to contact you about launch" +
+      (specific ? ", including " + esc(payload.goal.toLowerCase()) : "") +
+      ". We don’t sell it.";
+  }
+
+  function showError(saved) {
+    var thanks = document.getElementById("thanks");
+    var error = document.getElementById("form-error");
+    thanks.hidden = true;
+    document.getElementById("waitlist-fields").hidden = false;
+    error.hidden = false;
+    error.innerHTML = saved
+      ? "<p><strong>We couldn’t add you to the waitlist just now.</strong> Your signup is saved on this device so it isn’t lost. Try again and we’ll send it. It’s used only to contact you about launch.</p><button type=\"button\" class=\"btn btn-navy\" id=\"waitlist-retry\">Try again</button>"
+      : "<p><strong>We couldn’t add you to the waitlist.</strong> This browser didn’t keep a copy. Check your connection and try again. A signup is used only to contact you about launch.</p><button type=\"button\" class=\"btn btn-navy\" id=\"waitlist-retry\">Try again</button>";
+  }
 
   function profileById(id) {
     return PROFILES.filter(function (p) { return p.id === id; })[0];
@@ -1339,44 +1550,142 @@ footer a { color: #fff; }
     document.getElementById("switcher").addEventListener("click", function (event) {
       var btn = event.target.closest("button[data-profile]");
       if (!btn) return;
-      current = btn.getAttribute("data-profile");
+      var next = btn.getAttribute("data-profile");
+      var changed = next !== current;
+      current = next;
       renderSwitcher();
       renderMatch();
+      noteProfile();
+      if (changed) track("product_match_profile", { profile_name: viewedProfile });
     });
     var form = document.getElementById("waitlist");
+    var submitBtn = document.getElementById("waitlist-submit");
+    var sending = false;
+    var done = false;
+    var submitLabel = submitBtn.textContent;
+    form.addEventListener("click", function (event) {
+      if (event.target && event.target.id === "waitlist-retry") form.requestSubmit();
+    });
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (sending || done) return;
       var email = document.getElementById("email");
-      var thanks = document.getElementById("thanks");
-      if (!email.value || email.validity.typeMismatch) {
+      var emailError = document.getElementById("email-error");
+      var value = email.value.trim();
+      if (!validEmail(value)) {
         email.setAttribute("aria-invalid", "true");
+        emailError.hidden = false;
+        document.getElementById("form-error").hidden = true;
         email.focus();
         return;
       }
       email.removeAttribute("aria-invalid");
-      var entry = {
-        name: document.getElementById("name").value.trim(),
-        email: email.value.trim(),
-        interest: document.getElementById("interest").value,
-        at: new Date().toISOString()
-      };
-      var saved = true;
-      try {
-        var list = JSON.parse(localStorage.getItem("buckleys-waitlist") || "[]");
-        if (!Array.isArray(list)) list = [];
-        list.push(entry);
-        localStorage.setItem("buckleys-waitlist", JSON.stringify(list));
-      } catch (err) {
-        saved = false;
+      emailError.hidden = true;
+      var payload = payloadFromForm();
+      var bot = payload.website.trim() !== "";
+      sending = true;
+      submitBtn.disabled = true;
+      form.setAttribute("aria-busy", "true");
+      submitBtn.textContent = "Sending…";
+      document.getElementById("form-error").hidden = true;
+      sendWaitlist(payload).then(function () {
+        done = true;
+        forgetPending(payload.email);
+        if (!bot) track("sign_up", { method: "waitlist", goal: payload.goal || "" });
+        showSuccess(payload);
+      }).catch(function () {
+        document.getElementById("website").value = "";
+        var saved = rememberPending(payload);
+        submitBtn.disabled = false;
+        submitBtn.textContent = submitLabel;
+        showError(saved);
+      }).then(function () {
+        sending = false;
+        form.removeAttribute("aria-busy");
+      });
+    });
+    var pending = readPending();
+    if (pending.length) {
+      var last = pending[pending.length - 1];
+      if (last.email) document.getElementById("email").value = last.email;
+      if (last.name) document.getElementById("name").value = last.name;
+      if (last.goal) {
+        var goalEl = document.getElementById("goal");
+        var match = Array.prototype.some.call(goalEl.options, function (opt) { return opt.value === last.goal; });
+        if (match) goalEl.value = last.goal;
       }
-      form.querySelector("button").hidden = true;
-      thanks.hidden = false;
-      thanks.innerHTML = "<strong>You’re on the list, on this device.</strong> " +
-        (saved ? "Nothing was sent to a server. " : "This browser did not store the note. ") +
-        "If the list were live, we would talk to you about " + esc(entry.interest.toLowerCase()) + ".";
+      showError(true);
+    }
+    var banner = document.getElementById("consent-banner");
+    function storedConsent() {
+      try { return localStorage.getItem("buckleys-analytics-consent"); } catch (err) { return null; }
+    }
+    function syncConsentPad() {
+      document.body.style.paddingBottom = banner.hidden ? "" : banner.offsetHeight + "px";
+    }
+    function applyConsent(choice) {
+      try { localStorage.setItem("buckleys-analytics-consent", choice); } catch (err) {}
+      if (typeof gtag === "function") {
+        gtag("consent", "update", {
+          analytics_storage: choice === "granted" ? "granted" : "denied",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied"
+        });
+      }
+      banner.hidden = true;
+      syncConsentPad();
+    }
+    function openConsent() {
+      banner.hidden = false;
+      syncConsentPad();
+    }
+    document.getElementById("consent-accept").addEventListener("click", function () { applyConsent("granted"); });
+    document.getElementById("consent-decline").addEventListener("click", function () { applyConsent("denied"); });
+    document.getElementById("consent-manage").addEventListener("click", function () {
+      openConsent();
+      document.getElementById("consent-accept").focus();
+    });
+    document.addEventListener("click", function (event) {
+      var el = event.target.closest("[data-cta], [data-pricing]");
+      if (!el) return;
+      var label = el.getAttribute("data-cta") || el.getAttribute("data-pricing-label") || "";
+      if (el.hasAttribute("data-cta")) track("cta_click", { label: label });
+      if (el.hasAttribute("data-pricing")) track("pricing_click", { label: label, plan: el.getAttribute("data-pricing") });
+    });
+    var matchSection = document.getElementById("match");
+    if (matchSection && "IntersectionObserver" in window) {
+      var watchProfile = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          noteProfile();
+          watchProfile.disconnect();
+        });
+      });
+      watchProfile.observe(matchSection);
+    }
+    function checkScroll() {
+      var doc = document.documentElement;
+      var height = doc.scrollHeight || 1;
+      var seen = window.scrollY + window.innerHeight;
+      var pct = (seen / height) * 100;
+      [25, 50, 75, 100].forEach(function (mark) {
+        var hit = mark === 100 ? seen >= doc.scrollHeight - 2 : pct >= mark;
+        if (hit && !scrollFired[mark]) {
+          scrollFired[mark] = true;
+          track("scroll_depth", { percent: mark });
+        }
+      });
+    }
+    window.addEventListener("scroll", checkScroll, { passive: true });
+    window.addEventListener("resize", function () {
+      syncConsentPad();
+      checkScroll();
     });
     renderSwitcher();
     renderMatch();
+    checkScroll();
+    if (!storedConsent()) openConsent();
   }
 
   window.BuckleyMatch = {
